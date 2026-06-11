@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+     BARBERSHOP / SALON TEMPLATE  —  built by Vexlio
+     HOW TO REUSE: search for "EDIT:" and change those values.
+     Everything you need to swap per client is marked.
+     ============================================================ -->
+<title>EDIT: Shop Name — Barber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* EDIT: brand colors — change these to match the shop */
+    --ink:#15110d;        /* near-black brown */
+    --paper:#f3ebdd;      /* warm cream */
+    --paper2:#e8ddc8;
+    --red:#a8322a;        /* classic barber red */
+    --red-dk:#7e231d;
+    --blue:#1f3a5f;       /* barber-pole blue accent */
+    --gold:#c9a24b;       /* vintage gold */
+    --muted:#6e6354;
+    --line:#d2c4a8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Oswald',sans-serif;font-weight:300;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .display{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-weight:400}
+
+  /* barber pole stripe divider */
+  .pole{height:8px;background:repeating-linear-gradient(45deg,var(--red) 0 14px,var(--paper) 14px 28px,var(--blue) 28px 42px,var(--paper) 42px 56px)}
+
+  /* TOP BAR */
+  .topbar{background:var(--ink);color:var(--paper);text-align:center;padding:8px;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  .topbar b{color:var(--gold)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:60;background:rgba(243,235,221,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+  nav{max-width:1140px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Bebas Neue';font-size:30px;letter-spacing:2px;line-height:1}
+  .logo span{color:var(--red)}
+  .navlinks{display:flex;gap:30px;text-transform:uppercase;font-size:14px;letter-spacing:1px;font-weight:500}
+  .navlinks a{transition:.2s}.navlinks a:hover{color:var(--red)}
+  .booknav{background:var(--red);color:var(--paper);padding:11px 22px;font-family:'Bebas Neue';font-size:17px;letter-spacing:1px;transition:.2s}
+  .booknav:hover{background:var(--ink)}
+  @media(max-width:780px){.navlinks{display:none}}
+
+  /* HERO */
+  .hero{position:relative;text-align:center;padding:90px 24px 80px;overflow:hidden;
+    background:linear-gradient(rgba(21,17,13,.78),rgba(21,17,13,.82)),var(--ink);color:var(--paper)}
+  /* EDIT: to use a real photo, set background-image on .hero to the shop photo */
+  .hero::before{content:"";position:absolute;inset:0;opacity:.06;
+    background-image:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 22px)}
+  .hero-in{position:relative;z-index:2;max-width:760px;margin:0 auto}
+  .hero .est{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:13px;margin-bottom:20px}
+  .hero h1{font-family:'Bebas Neue';font-size:clamp(52px,11vw,118px);line-height:.9;letter-spacing:2px}
+  .hero h1 span{color:var(--red)}
+  .hero p{margin:22px auto 0;max-width:480px;font-size:18px;font-weight:300;color:#e6dcc9;line-height:1.6}
+  .hero-btns{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{font-family:'Bebas Neue';font-size:21px;letter-spacing:1px;padding:15px 38px;transition:.22s;display:inline-block;cursor:pointer}
+  .btn-red{background:var(--red);color:var(--paper)}
+  .btn-red:hover{background:var(--paper);color:var(--ink);transform:translateY(-2px)}
+  .btn-out{border:2px solid var(--paper);color:var(--paper)}
+  .btn-out:hover{background:var(--paper);color:var(--ink)}
+
+  /* MARQUEE */
+  .strip{background:var(--red);color:var(--paper);overflow:hidden;white-space:nowrap;padding:12px 0}
+  .strip-t{display:inline-block;animation:scroll 24s linear infinite}
+  .strip-t span{font-family:'Bebas Neue';font-size:20px;letter-spacing:2px;margin:0 26px}
+  .strip-t span b{color:var(--gold)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* SECTION */
+  section{max-width:1140px;margin:0 auto;padding:84px 24px}
+  .head{text-align:center;margin-bottom:50px}
+  .head .ey{color:var(--red);letter-spacing:3px;text-transform:uppercase;font-size:13px;font-weight:600;margin-bottom:10px}
+  .head h2{font-family:'Bebas Neue';font-size:clamp(38px,6vw,64px);letter-spacing:1px;line-height:1}
+
+  /* SERVICES / PRICES */
+  .menu{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:4px}
+  .svc{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px dashed var(--line)}
+  .svc .nm{font-size:21px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+  .svc .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+  .svc .pr{font-family:'Bebas Neue';font-size:28px;color:var(--red)}
+  .svc .desc{display:block;font-size:14px;color:var(--muted);font-weight:300;margin-top:3px;letter-spacing:0;text-transform:none}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .shot{aspect-ratio:1;background:var(--ink);border-radius:3px;overflow:hidden;position:relative;
+    display:grid;place-items:center}
+  /* EDIT: replace these colored tiles with real <img> of cuts */
+  .shot .ph{font-family:'Bebas Neue';font-size:22px;color:#4a4036;letter-spacing:1px}
+  .shot img{width:100%;height:100%;object-fit:cover}
+
+  /* ABOUT */
+  .about{background:var(--ink);color:var(--paper)}
+  .about-in{max-width:1140px;margin:0 auto;padding:84px 24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-visual{aspect-ratio:4/5;background:linear-gradient(135deg,#2a2018,#15110d);border:3px solid var(--gold);
+    display:grid;place-items:center;position:relative}
+  .about-visual::after{content:"EDIT: PHOTO";font-family:'Bebas Neue';color:#4a4036;font-size:20px;letter-spacing:2px}
+  .about-text .ey{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:13px;font-weight:600;margin-bottom:14px}
+  .about-text h2{font-family:'Bebas Neue';font-size:clamp(34px,5vw,54px);letter-spacing:1px;line-height:1;margin-bottom:20px}
+  .about-text p{color:#d8cdba;line-height:1.8;font-weight:300;margin-bottom:16px}
+  @media(max-width:760px){.about-in{grid-template-columns:1fr;gap:36px}}
+
+  /* HOURS + LOCATION */
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .info-card{background:var(--paper2);border:2px solid var(--ink);padding:32px}
+  .info-card h3{font-family:'Bebas Neue';font-size:30px;letter-spacing:1px;margin-bottom:18px;color:var(--red)}
+  .hours-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .hours-row b{font-weight:600}
+  .info-card .addr{font-size:17px;line-height:1.7}
+  .info-card .addr a{color:var(--red);font-weight:500}
+  .info-card .big-btn{margin-top:18px;width:100%;text-align:center}
+  @media(max-width:680px){.info{grid-template-columns:1fr}}
+
+  /* BOOK CTA */
+  .bookcta{background:var(--red);color:var(--paper);text-align:center;padding:80px 24px}
+  .bookcta h2{font-family:'Bebas Neue';font-size:clamp(40px,7vw,76px);letter-spacing:1px;line-height:.95}
+  .bookcta p{margin:16px auto 30px;max-width:440px;font-size:18px;font-weight:300;color:#f3e3d8}
+  .bookcta .btn-big{background:var(--ink);color:var(--paper);font-size:26px;padding:18px 50px}
+  .bookcta .btn-big:hover{background:var(--paper);color:var(--ink)}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:var(--paper);padding:50px 24px 30px;text-align:center}
+  footer .logo{font-size:34px;margin-bottom:14px}
+  footer .socials{display:flex;gap:22px;justify-content:center;margin:18px 0;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+  footer .socials a:hover{color:var(--gold)}
+  footer .fine{color:#8a7d6a;font-size:13px;margin-top:18px;line-height:1.7}
+  footer .fine a{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- EDIT: announcement / walk-in note -->
+<div class="topbar">Walk-ins welcome · <b>Book online anytime</b></div>
+
+<header>
+  <!-- EDIT: shop name -->
+  <nav>
+    <a href="#" class="logo">SHOP<span>NAME</span></a>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <!-- EDIT: booking link (theCut, Booksy, phone, etc.) -->
+    <a href="EDIT_BOOKING_LINK" target="_blank" class="booknav">Book Now</a>
+  </nav>
+</header>
+<div class="pole"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-in">
+    <!-- EDIT: established year or tagline -->
+    <div class="est">Est. 2020 · Reno, NV</div>
+    <!-- EDIT: headline -->
+    <h1>SHARP CUTS,<br><span>EVERY TIME.</span></h1>
+    <!-- EDIT: one-line pitch -->
+    <p>Classic cuts, fades, and beard work done right. Your chair is waiting.</p>
+    <div class="hero-btns">
+      <a href="EDIT_BOOKING_LINK" target="_blank" class="btn btn-red">Book Appointment</a>
+      <a href="#services" class="btn btn-out">View Services</a>
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-t">
+    <!-- EDIT: highlight words -->
+    <span><b>★</b> Fades</span><span><b>★</b> Beard Trims</span><span><b>★</b> Hot Towel Shaves</span><span><b>★</b> Kids Cuts</span><span><b>★</b> Designs</span>
+    <span><b>★</b> Fades</span><span><b>★</b> Beard Trims</span><span><b>★</b> Hot Towel Shaves</span><span><b>★</b> Kids Cuts</span><span><b>★</b> Designs</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="head"><div class="ey">The Menu</div><h2>Services & Prices</h2></div>
+  <!-- EDIT: each service — name, description, price -->
+  <div class="menu">
+    <div class="svc">
+      <span class="nm">Haircut<span class="desc">Classic cut, washed and styled</span></span>
+      <span class="dots"></span><span class="pr">$30</span>
+    </div>
+    <div class="svc">
+      <span class="nm">Skin Fade<span class="desc">Clean fade, blended to the skin</span></span>
+      <span class="dots"></span><span class="pr">$35</span>
+    </div>
+    <div class="svc">
+      <span class="nm">Haircut + Beard<span class="desc">Full cut with beard line-up</span></span>
+      <span class="dots"></span><span class="pr">$45</span>
+    </div>
+    <div class="svc">
+      <span class="nm">Beard Trim<span class="desc">Shape, line-up, hot towel</span></span>
+      <span class="dots"></span><span class="pr">$20</span>
+    </div>
+    <div class="svc">
+      <span class="nm">Kids Cut<span class="desc">12 and under</span></span>
+      <span class="dots"></span><span class="pr">$25</span>
+    </div>
+    <div class="svc">
+      <span class="nm">Design / Part<span class="desc">Add-on custom line work</span></span>
+      <span class="dots"></span><span class="pr">$5+</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="head"><div class="ey">The Work</div><h2>Recent Cuts</h2></div>
+  <!-- EDIT: replace each .ph placeholder with <img src="cut1.jpg" alt="cut"> -->
+  <div class="gallery">
+    <div class="shot"><span class="ph">CUT 1</span></div>
+    <div class="shot"><span class="ph">CUT 2</span></div>
+    <div class="shot"><span class="ph">CUT 3</span></div>
+    <div class="shot"><span class="ph">CUT 4</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about" id="about">
+  <div class="about-in">
+    <div class="about-visual"></div>
+    <div class="about-text">
+      <div class="ey">The Barber</div>
+      <!-- EDIT: barber name + story -->
+      <h2>Meet Your Barber</h2>
+      <p>EDIT: A couple sentences about the barber — years of experience, style, what makes the shop different. Keep it personal; people book the person, not just the cut.</p>
+      <p>Whether it's a clean fade, a classic scissor cut, or a full beard sculpt, every client leaves looking sharp and feeling better.</p>
+      <a href="EDIT_BOOKING_LINK" target="_blank" class="btn btn-red" style="margin-top:8px">Book With Me</a>
+    </div>
+  </div>
+</div>
+
+<!-- VISIT: HOURS + LOCATION -->
+<section id="visit">
+  <div class="head"><div class="ey">Come Through</div><h2>Hours & Location</h2></div>
+  <div class="info">
+    <div class="info-card">
+      <h3>Hours</h3>
+      <!-- EDIT: hours -->
+      <div class="hours-row"><span>Mon – Fri</span><b>9am – 7pm</b></div>
+      <div class="hours-row"><span>Saturday</span><b>9am – 5pm</b></div>
+      <div class="hours-row"><span>Sunday</span><b>Closed</b></div>
+    </div>
+    <div class="info-card">
+      <h3>Find Us</h3>
+      <!-- EDIT: address + phone -->
+      <div class="addr">
+        123 Example St<br>
+        Reno, NV 89501<br><br>
+        <a href="tel:7755551234">(775) 555-1234</a>
+      </div>
+      <a href="EDIT_BOOKING_LINK" target="_blank" class="btn btn-red big-btn">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK CTA -->
+<div class="bookcta">
+  <h2>READY FOR<br>A FRESH CUT?</h2>
+  <p>Book your appointment online in under a minute.</p>
+  <a href="EDIT_BOOKING_LINK" target="_blank" class="btn btn-big display">Book Appointment</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">SHOP<span style="color:var(--red)">NAME</span></div>
+  <div class="socials">
+    <!-- EDIT: socials -->
+    <a href="#" target="_blank">Instagram</a>
+    <a href="EDIT_BOOKING_LINK" target="_blank">Book</a>
+    <a href="tel:7755551234">Call</a>
+  </div>
+  <div class="fine">
+    © 2026 EDIT: Shop Name. All rights reserved.<br>
+    Site by <a href="https://vexlio.pages.dev" target="_blank">Vexlio</a>
+  </div>
+</footer>
+
+</body>
+</html>
